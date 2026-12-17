@@ -1,0 +1,44 @@
+name: Check and render Random ideas video
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HYPERFRAMES_NO_TELEMETRY: "1"
+      DO_NOT_TRACK: "1"
+      HYPERFRAMES_SKIP_SKILLS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.19.0"
+          cache: npm
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install pinned dependencies
+        run: npm ci --ignore-scripts
+      - name: Check composition
+        run: npm run check
+      - name: Snapshot composition
+        run: npm run snapshot
+      - name: Render video
+        run: npm run render
+      - name: Upload rendered video
+        uses: actions/upload-artifact@v4
+        with:
+          name: random-ideas-intro
+          path: renders/random-ideas-intro.mp4
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+          overwrite: true
