@@ -7,7 +7,7 @@ on:
   pull_request:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   render:
@@ -42,3 +42,16 @@ jobs:
           retention-days: 3
           compression-level: 0
           overwrite: true
+      - name: Publish direct MP4 download
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view latest-render >/dev/null 2>&1; then
+            gh release upload latest-render renders/random-ideas-intro.mp4 --clobber
+          else
+            gh release create latest-render renders/random-ideas-intro.mp4 \
+              --title "Latest Random ideas render" \
+              --notes "Direct MP4 download for the latest Random ideas render. This prerelease is updated automatically by GitHub Actions." \
+              --prerelease
+          fi
