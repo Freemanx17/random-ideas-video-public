@@ -1,0 +1,22 @@
+{
+  "name": "random-ideas-video-public",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "prepare:assets": "node scripts/generate-music.mjs",
+    "check": "npm run prepare:assets && HYPERFRAMES_NO_TELEMETRY=1 DO_NOT_TRACK=1 hyperframes check --no-cache",
+    "snapshot": "npm run prepare:assets && HYPERFRAMES_NO_TELEMETRY=1 DO_NOT_TRACK=1 hyperframes snapshot --at 2.5,7.5,12.5",
+    "render": "npm run prepare:assets && HYPERFRAMES_NO_TELEMETRY=1 DO_NOT_TRACK=1 hyperframes render --fps 30 --quality high --workers 2 --output renders/random-ideas-intro.mp4",
+    "archive:deps": "node scripts/archive-dependencies.mjs"
+  },
+  "dependencies": {
+    "@fontsource/noto-kufi-arabic": "5.3.1",
+    "@fontsource/noto-sans-arabic": "5.3.1",
+    "gsap": "3.12.5",
+    "hyperframes": "0.10.46"
+  }
+}

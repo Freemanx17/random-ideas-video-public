@@ -1,0 +1,7 @@
+node_modules/
+.hyperframes/
+renders/
+assets/music.wav
+vendor-archive/
+*.mp4
+.DS_Store
