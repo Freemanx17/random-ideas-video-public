@@ -14,9 +14,9 @@
     "archive:deps": "node scripts/archive-dependencies.mjs"
   },
   "dependencies": {
-    "@fontsource/noto-kufi-arabic": "5.3.1",
-    "@fontsource/noto-sans-arabic": "5.3.1",
-    "gsap": "3.12.5",
-    "hyperframes": "0.10.46"
+    "@fontsource/noto-kufi-arabic": "6.0.0",
+    "@fontsource/noto-sans-arabic": "6.0.0",
+    "gsap": "3.15.1",
+    "hyperframes": "0.10.81"
   }
 }
